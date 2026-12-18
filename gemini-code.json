@@ -1,0 +1,21 @@
+{
+  "name": "nsnlookup",
+  "version": "1.0.0",
+  "description": "Query NATO Stock Number (NSN) supply chain data, procurement history, and technical specifications from NSN Lookup.",
+  "settings": [
+    {
+      "name": "NSN Lookup API Key",
+      "description": "API token for authenticating with https://api.nsnlookup.com/mcp (docs: https://api.nsnlookup.com)",
+      "envVar": "NSNLOOKUP_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "nsnlookup": {
+      "httpUrl": "https://api.nsnlookup.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NSNLOOKUP_API_KEY}"
+      }
+    }
+  }
+}
